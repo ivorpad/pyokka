@@ -177,6 +177,17 @@ Every value, error message and eval result that leaves the runtime is redacted (
 `password`). A recording still holds the program's data: keep `run.json` and pages out of chat,
 commits and issues.
 
+## When a command fails
+
+| If this happens | Do this |
+|---|---|
+| A command refuses, nothing pauses after a start, a pause lands on a line you did not set, or an answer looks older than the build | Read [references/recovery.md](references/recovery.md) and run the one command it asks for. |
+| `pyokka -h` fails | Read [references/setup.md](references/setup.md). |
+| A `run` reports `0 steps` or `Operation not permitted` | Read [references/sessions.md](references/sessions.md). |
+| The output starts with `stale:` | Save again. Live, a save re-runs and re-anchors by itself. |
+| The code needs a database or an external service and no test covers that path | Say so and ask the user how they want to reach it. |
+| The look finds no target, or two readings would run different code | Ask the person. |
+
 ## Finish clean
 
 Before you write the final answer, and while the session is still running: remove the breakpoints
@@ -193,3 +204,5 @@ launched yourself. Note each PID and port when it starts. When the task is done,
 confirm with `pgrep -fl pyokka` or the port, or ask the person whether to keep them running,
 naming each PID and port. Reuse a process you already started for a file instead of starting a
 second one. If you were interrupted before this, say which of it is still undone.
+
+Done when the person has what they asked for, with the step or stop and the value that show it, and every breakpoint and process you started is removed, stopped, or kept at their word.
